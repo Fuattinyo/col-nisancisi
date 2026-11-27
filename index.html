@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>Çöl Nişancısı - Dust II Rekabetçi Bomba Modu</title>
+  <title>Kum Fırtınası: Vadi Arenası - Rekabetçi İmha</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
@@ -11,16 +11,46 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
-      margin: 0; width: 100%; height: 100%; overflow: hidden;
+      margin: 0; width: 100%; min-height: 100%; overflow-x: hidden; overflow-y: auto;
       background: #070b12; color: #f8fafc;
       font-family: 'Inter', "Segoe UI", Arial, sans-serif;
+    }
+    #game-stage {
+      position: relative; width: 100%; height: 100vh; min-height: 540px; overflow: hidden;
       touch-action: none;
+    }
+    #game-stage canvas { touch-action: none; }
+    #site-info {
+      position: relative; z-index: 5;
+      max-width: 980px; margin: 0 auto; padding: 36px 20px 64px;
+      color: #cbd5e1; line-height: 1.65; font-size: 14px;
+    }
+    #site-info h2 {
+      color: #fde68a; font-size: 20px; font-weight: 800; margin: 28px 0 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2); padding-bottom: 6px;
+    }
+    #site-info h2:first-child { margin-top: 0; }
+    #site-info p, #site-info li { color: #cbd5e1; }
+    #site-info ul { padding-left: 20px; margin: 8px 0 14px; }
+    .info-nav {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px;
+    }
+    .info-nav a {
+      padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700;
+      color: #fde68a; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(251, 191, 36, 0.35);
+      text-decoration: none;
+    }
+    .info-nav a:hover { background: rgba(180, 83, 9, 0.35); }
+    .adsense-slot-box {
+      margin: 24px 0; padding: 14px; border-radius: 10px; text-align: center;
+      background: rgba(15, 23, 42, 0.72); border: 1px dashed rgba(148, 163, 184, 0.35);
+      font-size: 12px; color: #94a3b8;
     }
     canvas { display: block; width: 100%; height: 100%; }
 
     /* Başlangıç Menüsü */
     #menu {
-      position: fixed; inset: 0; z-index: 50;
+      position: absolute; inset: 0; z-index: 50;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 11px;
       padding: 18px;
       background: radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.24), rgba(7, 11, 18, 0.96) 66%), #070b12;
@@ -77,7 +107,7 @@
     #status { min-height: 18px; font-size: 12px; color: #fbbf24; text-align: center; }
 
     /* Oyun HUD */
-    #hud { position: fixed; inset: 0; pointer-events: none; display: none; z-index: 10; text-shadow: 0 1px 3px #000; }
+    #hud { position: absolute; inset: 0; pointer-events: none; display: none; z-index: 10; text-shadow: 0 1px 3px #000; }
     #cross {
       position: absolute; left: 50%; top: 50%; width: 6px; height: 6px;
       margin: -3px 0 0 -3px; border-radius: 50%;
@@ -252,7 +282,7 @@
 
     /* Maç Sonu / Yeniden Başlatma Kartı */
     #match-end {
-      position: fixed; inset: 0; z-index: 45; display: none;
+      position: absolute; inset: 0; z-index: 45; display: none;
       align-items: center; justify-content: center; padding: 16px;
       background: rgba(2, 6, 14, 0.84); backdrop-filter: blur(5px);
       pointer-events: auto;
@@ -329,7 +359,7 @@
 
     /* Satın Alma Ekranı (B) */
     #buy-menu {
-      position: fixed; inset: 0; z-index: 40; display: none;
+      position: absolute; inset: 0; z-index: 40; display: none;
       align-items: center; justify-content: center; padding: 16px;
       background: rgba(2, 6, 14, 0.8); backdrop-filter: blur(4px);
       pointer-events: auto;
@@ -403,11 +433,56 @@
     #t-jump { right: 136px; bottom: 144px; width: 58px; height: 58px; }
     #t-swap { right: 136px; bottom: 208px; width: 58px; height: 58px; }
   </style>
+  <!-- Google AdSense & H5 Oyun Reklamları (Onay sonrası ca-pub-XXXXXXXXXXXX ile güncelleyin) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
+  <script>
+    window.adsbygoogle = window.adsbygoogle || [];
+    window.adBreak = window.adBreak || function(o) {
+      if (o && typeof o.afterAd === 'function') setTimeout(o.afterAd, 0);
+    };
+    window.adConfig = window.adConfig || function(o) {
+      window.__h5AdConfig = o;
+    };
+    window.adConfig({
+      preloadAdBreaks: 'on',
+      sound: 'on',
+      onReady: function() {
+        window.__h5AdsReady = true;
+      }
+    });
+    function triggerAdSenseBreak(breakType, nameLabel, onDone) {
+      const finish = () => { if (typeof onDone === 'function') onDone(); };
+      if (!window.__h5AdsReady || typeof window.adBreak !== 'function') {
+        finish();
+        return;
+      }
+      try {
+        window.adBreak({
+          type: breakType || 'next',
+          name: nameLabel || 'round_break',
+          beforeAd: () => {
+            fireHeld = false;
+            try { if (AC && AC.state === 'running') AC.suspend(); } catch (_) {}
+          },
+          afterAd: () => {
+            try { if (AC && AC.state === 'suspended') AC.resume(); } catch (_) {}
+            finish();
+          },
+          adBreakDone: () => {
+            finish();
+          }
+        });
+      } catch (_) {
+        finish();
+      }
+    }
+  </script>
 </head>
 <body>
+  <div id="game-stage">
   <!-- Başlangıç Menüsü -->
   <div id="menu">
-    <h1>ÇÖL NİŞANCISI - DUST II REKABETÇİ</h1>
+    <h1>KUM FIRTINASI · VADİ ARENASI</h1>
     <p>Rekabetçi tur sistemi: Ölen oyuncu/bot o tur yeniden doğmaz! TR botları A veya B bölgesine bomba kurar, CT botları kurulu bombayı çözmeye çalışır. Tur bitince herkes yeniden doğar ve 9 tur kazanan maçı alır.</p>
     <div class="menu-row">
       <input id="name" maxlength="14" placeholder="Adın" autocomplete="off">
@@ -419,7 +494,7 @@
     <div class="map-picker-row">
       <button type="button" id="gltf-file-btn">.GLB / .GLTF HARİTA SEÇ</button>
       <input id="gltf-input" type="file" accept=".glb,.gltf" style="display:none">
-      <span id="gltf-label">Merkez Dust II Haritası Aktif</span>
+      <span id="gltf-label">Varsayılan Vadi Arenası Haritası Aktif</span>
     </div>
     <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#fde68a;cursor:pointer">
       <input id="all-unlocked" type="checkbox" checked style="width:16px;height:16px;accent-color:#f59e0b">
@@ -440,7 +515,7 @@
     </div>
     <div id="radar-wrap">
       <canvas id="radar" width="168" height="168" title="Radar / Tam Harita (M veya tıkla)"></canvas>
-      <div id="zone-tag">ÇUKUR (PIT)</div>
+      <div id="zone-tag">ÇUKUR</div>
     </div>
     <div id="money-row">
       <div id="money">$ <span id="mn">16000</span><div id="plus">+$300</div></div>
@@ -481,7 +556,7 @@
       <div class="buy-card">
         <div class="buy-top">
           <div>
-            <div class="buy-title">CS SATIN ALMA EKRANI [B]</div>
+            <div class="buy-title">CEPHANELİK & EKİPMAN [B]</div>
             <div style="font-size:12px;color:#94a3b8">1: Ana Silah · 2: Tabanca · 3: Bıçak · 4: HE &amp; Sis Bombası · Zırh</div>
           </div>
           <div style="display:flex;align-items:center;gap:12px">
@@ -522,6 +597,48 @@
       <button type="button" class="tbtn" id="t-swap">SİLAH</button>
     </div>
   </div>
+  </div>
+
+  <section id="site-info" aria-label="Oyun Rehberi ve Bilgilendirme">
+    <nav class="info-nav">
+      <a href="#nasil-oynanir">Nasıl Oynanır?</a>
+      <a href="#kontroller">Kontroller</a>
+      <a href="#gizlilik">Gizlilik Politikası</a>
+      <a href="#kullanim-kosullari">Kullanım Koşulları</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+
+    <div class="adsense-slot-box">
+      Reklam Alanı (Google AdSense onayından sonra reklam birimleri burada veya tur/maç geçişlerinde gösterilir)
+    </div>
+
+    <h2 id="nasil-oynanir">Nasıl Oynanır?</h2>
+    <p><strong>Kum Fırtınası: Vadi Arenası</strong>, tarayıcı üzerinde çalışan 3 boyutlu rekabetçi takım oyunudur. Oyuncular <strong>CT</strong> veya <strong>TR</strong> tarafını seçerek 9 tur üzerinden oynanan maçlarda mücadele eder.</p>
+    <ul>
+      <li><strong>Tur ve Eleme Sistemi:</strong> Her turda elenen oyuncu veya bot o tur yeniden doğmaz; tur bittiğinde tüm oyuncular yeniden doğar ve ekonomi/mühimmat yenilenir.</li>
+      <li><strong>Bomba Görevi:</strong> TR tarafı A veya B bölgesine girip <strong>E</strong> tuşuna basılı tutarak C4 kurar; CT tarafı kurulu bombayı süresi dolmadan çözmeye veya rakipleri elemeye çalışır.</li>
+      <li><strong>Ekonomi ve Cephanelik:</strong> Tur kazançları ve skorlarla <strong>B</strong> tuşu üzerinden silah, tabanca, el bombası, sis bombası ve zırh satın alabilirsiniz.</li>
+    </ul>
+
+    <h2 id="kontroller">Kontroller</h2>
+    <ul>
+      <li><strong>W, A, S, D:</strong> Hareket · <strong>Shift:</strong> Sessiz yürüme · <strong>Space:</strong> Zıplama</li>
+      <li><strong>Sol Tık:</strong> Ateş etme (veya bomba/bıçak kullanımı) · <strong>Sağ Tık:</strong> Dürbün yakınlaştırma kademesi</li>
+      <li><strong>R:</strong> Şarjör değiştirme · <strong>1 / 2 / 3 / 4 veya Fare Tekerleği:</strong> Silah ve ekipman slotları</li>
+      <li><strong>E:</strong> Bomba kurma / çözme · <strong>B:</strong> Cephanelik menüsü · <strong>M:</strong> Radar görünümü · <strong>Tab:</strong> Skor tablosu</li>
+    </ul>
+
+    <h2 id="gizlilik">Gizlilik Politikası</h2>
+    <p>Bu web uygulaması, kullanıcı deneyimini sunmak ve tarayıcı içi oyun durumunu yönetmek amacıyla çalışır. Oyuncu adı ve takım tercihi yalnızca oturum içi simülasyon amacıyla işlenir; harici sunuculara kişisel kimlik verisi gönderilmez.</p>
+    <p>Reklam altyapısı aktif edildiğinde üçüncü taraf reklam sağlayıcıları (Google dahil), ilgi alanına dayalı veya bağlamsal reklam sunmak amacıyla çerezler (cookies) veya tarayıcı depolama teknolojileri kullanabilir. Kullanıcılar tarayıcı ayarlarından çerez tercihlerini yönetebilir.</p>
+
+    <h2 id="kullanim-kosullari">Kullanım Koşulları</h2>
+    <p>Oyun ücretsiz olarak web tarayıcısı üzerinden sunulmaktadır. Hizmetin kesintisiz veya hatasız çalışacağına dair garanti verilmez; tarayıcı uyumluluğu ve cihaz performansına göre görsel kalite değişiklik gösterebilir.</p>
+
+    <h2 id="iletisim">İletişim</h2>
+    <p>Geri bildirim, hata bildirimi, telif/politika talepleri veya iş birliği sorularınız için GitHub deposundaki proje sayfası üzerinden veya site sahibinin iletişim kanalı üzerinden ulaşabilirsiniz.</p>
+    <p style="font-size:12px;color:#64748b;margin-top:20px">© 2026 Kum Fırtınası: Vadi Arenası · Tüm hakları saklıdır.</p>
+  </section>
 
   <script>
     // ================= GÜVENLİ DOM & YARDIMCI YARDIMCILAR =================
@@ -565,14 +682,14 @@
     ];
 
     const WEAPONS = {
-      awp: { key: 'awp', slot: 1, cat: 'primary', name: 'AWP', price: 4750, mag: 10, reserve: 30, cd: 980, reloadTime: 2.0, recoil: 0.032, kick: 0.16, spread: 0.0015, hipSpread: 0.032, auto: false, canScope: true, maxZoom: 2, dmgHead: 220, dmgBody: 115, stat: '3 kademeli dürbün · Tek atışta yüksek hasar' },
-      ak47: { key: 'ak47', slot: 1, cat: 'primary', name: 'AK-47', price: 2700, mag: 30, reserve: 90, cd: 105, reloadTime: 2.1, recoil: 0.0115, kick: 0.072, spread: 0.016, hipSpread: 0.022, auto: true, canScope: false, maxZoom: 0, dmgHead: 120, dmgBody: 37, stat: 'Tam otomatik taarruz tüfeği · 30/90 şarjör' },
-      m4a4: { key: 'm4a4', slot: 1, cat: 'primary', name: 'M4A4', price: 3100, mag: 30, reserve: 90, cd: 95, reloadTime: 2.0, recoil: 0.009, kick: 0.058, spread: 0.012, hipSpread: 0.017, auto: true, canScope: false, maxZoom: 0, dmgHead: 95, dmgBody: 33, stat: 'Tam otomatik CT tüfeği · 30/90 şarjör · Dengeli' },
-      ssg08: { key: 'ssg08', slot: 1, cat: 'primary', name: 'SSG 08', price: 1700, mag: 10, reserve: 90, cd: 760, reloadTime: 1.7, recoil: 0.017, kick: 0.1, spread: 0.001, hipSpread: 0.02, auto: false, canScope: true, maxZoom: 2, dmgHead: 170, dmgBody: 88, stat: '2 kademeli dürbün · Hızlı kurma ve hareket' },
+      awp: { key: 'awp', slot: 1, cat: 'primary', name: 'Kızıl Kartal SR', price: 4750, mag: 10, reserve: 30, cd: 980, reloadTime: 2.0, recoil: 0.032, kick: 0.16, spread: 0.0015, hipSpread: 0.032, auto: false, canScope: true, maxZoom: 2, dmgHead: 220, dmgBody: 115, stat: '3 kademeli dürbün · Tek atışta yüksek hasar' },
+      ak47: { key: 'ak47', slot: 1, cat: 'primary', name: 'Çöl Kurdu AR', price: 2700, mag: 30, reserve: 90, cd: 105, reloadTime: 2.1, recoil: 0.0115, kick: 0.072, spread: 0.016, hipSpread: 0.022, auto: true, canScope: false, maxZoom: 0, dmgHead: 120, dmgBody: 37, stat: 'Tam otomatik taarruz tüfeği · 30/90 şarjör' },
+      m4a4: { key: 'm4a4', slot: 1, cat: 'primary', name: 'Fırtına Karabin', price: 3100, mag: 30, reserve: 90, cd: 95, reloadTime: 2.0, recoil: 0.009, kick: 0.058, spread: 0.012, hipSpread: 0.017, auto: true, canScope: false, maxZoom: 0, dmgHead: 95, dmgBody: 33, stat: 'Tam otomatik CT tüfeği · 30/90 şarjör · Dengeli' },
+      ssg08: { key: 'ssg08', slot: 1, cat: 'primary', name: 'Avcı Keskin', price: 1700, mag: 10, reserve: 90, cd: 760, reloadTime: 1.7, recoil: 0.017, kick: 0.1, spread: 0.001, hipSpread: 0.02, auto: false, canScope: true, maxZoom: 2, dmgHead: 170, dmgBody: 88, stat: '2 kademeli dürbün · Hızlı kurma ve hareket' },
 
-      deagle: { key: 'deagle', slot: 2, cat: 'pistols', name: 'Desert Eagle', price: 700, mag: 7, reserve: 35, cd: 265, reloadTime: 1.6, recoil: 0.024, kick: 0.115, spread: 0.008, hipSpread: 0.013, auto: false, canScope: false, maxZoom: 0, dmgHead: 150, dmgBody: 58, stat: 'Ağır kalibre tabanca · 7/35 şarjör · Sert vuruş' },
-      glock18: { key: 'glock18', slot: 2, cat: 'pistols', name: 'Glock-18', price: 200, mag: 20, reserve: 120, cd: 130, reloadTime: 1.5, recoil: 0.007, kick: 0.04, spread: 0.014, hipSpread: 0.016, auto: false, canScope: false, maxZoom: 0, dmgHead: 68, dmgBody: 25, stat: '20/120 şarjör · Hızlı atışlı tabanca' },
-      usps: { key: 'usps', slot: 2, cat: 'pistols', name: 'USP-S', price: 200, mag: 12, reserve: 48, cd: 138, reloadTime: 1.5, recoil: 0.0065, kick: 0.038, spread: 0.008, hipSpread: 0.01, auto: false, canScope: false, maxZoom: 0, dmgHead: 80, dmgBody: 29, stat: 'Susturuculu hassas tabanca · 12/48 şarjör' },
+      deagle: { key: 'deagle', slot: 2, cat: 'pistols', name: 'Ağır Magnum', price: 700, mag: 7, reserve: 35, cd: 265, reloadTime: 1.6, recoil: 0.024, kick: 0.115, spread: 0.008, hipSpread: 0.013, auto: false, canScope: false, maxZoom: 0, dmgHead: 150, dmgBody: 58, stat: 'Ağır kalibre tabanca · 7/35 şarjör · Sert vuruş' },
+      glock18: { key: 'glock18', slot: 2, cat: 'pistols', name: 'Hafif Tabanca 9', price: 200, mag: 20, reserve: 120, cd: 130, reloadTime: 1.5, recoil: 0.007, kick: 0.04, spread: 0.014, hipSpread: 0.016, auto: false, canScope: false, maxZoom: 0, dmgHead: 68, dmgBody: 25, stat: '20/120 şarjör · Hızlı atışlı tabanca' },
+      usps: { key: 'usps', slot: 2, cat: 'pistols', name: 'Susturuculu Taktik', price: 200, mag: 12, reserve: 48, cd: 138, reloadTime: 1.5, recoil: 0.0065, kick: 0.038, spread: 0.008, hipSpread: 0.01, auto: false, canScope: false, maxZoom: 0, dmgHead: 80, dmgBody: 29, stat: 'Susturuculu hassas tabanca · 12/48 şarjör' },
 
       knife: { key: 'knife', slot: 3, cat: 'melee', name: 'Bıçak', price: 0, mag: 0, reserve: 0, cd: 380, reloadTime: 0, recoil: 0, kick: 0.1, spread: 0, hipSpread: 0, auto: false, canScope: false, maxZoom: 0, dmgHead: 120, dmgBody: 68, stat: 'Yakın mesafe bıçak · Hızlı koşu hızı' },
 
@@ -591,7 +708,7 @@
     ];
 
     const ZONES = [
-      { name: 'ÇUKUR (PIT)', x: -12, z: 14, r: 15 },
+      { name: 'ÇUKUR', x: -12, z: 14, r: 15 },
       { name: 'A BÖLGESİ', x: 34, z: -36, r: 15 },
       { name: 'B BÖLGESİ', x: -36, z: -34, r: 15 },
       { name: 'MERKEZ KORİDOR', x: 4, z: -14, r: 18 },
@@ -887,10 +1004,10 @@
         x.fillStyle = '#fef3c7';
         x.font = '900 30px Arial';
         x.textAlign = 'center';
-        x.fillText('DUST II · A & B BOMBA ALANI', w / 2, 56);
+        x.fillText('VADI ARENASI · A & B ALANI', w / 2, 56);
         x.fillStyle = '#fdba74';
         x.font = '700 18px Arial';
-        x.fillText('ÇUKUR (PIT) · A PLATFORM · B BÖLGESİ', w / 2, 92);
+        x.fillText('ÇUKUR · A BÖLGESİ · B BÖLGESİ', w / 2, 92);
       });
     }
 
@@ -928,10 +1045,10 @@
         renderer.setSize(innerWidth, innerHeight);
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-        renderer.domElement.style.position = 'fixed';
+        renderer.domElement.style.position = 'absolute';
         renderer.domElement.style.inset = '0';
         renderer.domElement.style.zIndex = '1';
-        document.body.appendChild(renderer.domElement);
+        ($('game-stage') || document.body).appendChild(renderer.domElement);
 
         try {
           makeTextures();
@@ -1193,7 +1310,7 @@
     function injectGltfMap(url, labelText) {
       if (!scene || !THREE.GLTFLoader || !url) return;
       const loader = new THREE.GLTFLoader();
-      setText('status', `glTF harita merkeze yükleniyor (${labelText})...`);
+      setText('status', `Özel 3D harita sahneye alınıyor (${labelText})...`);
 
       loader.load(
         url,
@@ -1201,7 +1318,7 @@
           buildCenterDust2Map(DUST2_MAP);
           const model = gltf.scene || (gltf.scenes && gltf.scenes[0]);
           if (!model) {
-            setText('status', 'glTF sahnesi boş; merkez Dust II haritası aktif.');
+            setText('status', 'glTF sahnesi boş; varsayılan Vadi Arenası haritası aktif.');
             return;
           }
           centerAndScaleGltfModel(model, 82);
@@ -1212,12 +1329,12 @@
             colliders = extracted;
             DUST2_MAP.boxes = extracted.slice();
           }
-          setText('status', `glTF harita merkeze enjekte edildi (${labelText}) · ${colliders.length} çarpışma kutusu.`);
+          setText('status', `Özel 3D harita sahneye alındı (${labelText}) · ${colliders.length} çarpışma kutusu.`);
         },
         undefined,
         () => {
           buildCenterDust2Map(DUST2_MAP);
-          setText('status', 'glTF yüklenemedi; merkez Dust II haritası aktif.');
+          setText('status', 'glTF yüklenemedi; varsayılan Vadi Arenası haritası aktif.');
         }
       );
     }
@@ -1629,6 +1746,7 @@
       toggleCls('round-banner', 'on', true);
       addLine('feed', `<b style="color:${winTeam === 0 ? '#38a8ff' : '#ffb020'}">TUR ${roundNumber}: ${escapeHtml(reasonText)}</b>`, 5000);
 
+      triggerAdSenseBreak('next', 'round_end_' + roundNumber);
       if (ctRounds >= WIN_ROUNDS || trRounds >= WIN_ROUNDS) {
         matchEnded = true;
         matchRestartCountdown = 6.0;
@@ -1638,6 +1756,7 @@
         setText('end-tr', trRounds);
         setText('end-sub', 'Her şey sıfırlanıp yeni rekabetçi maç 6 sn içinde başlıyor...');
         toggleCls('match-end', 'on', true);
+        triggerAdSenseBreak('browse', 'match_end');
       }
     }
 
@@ -2866,7 +2985,7 @@
       } else if (m.t === 'snap') {
         onSnap(m.players);
       } else if (m.t === 'join') {
-        addLine('joinlog', `<span style="color:${TEAM[m.team].c}">${escapeHtml(m.name)} Rekabetçi Dust II maçına katıldı!</span>`, 5000);
+        addLine('joinlog', `<span style="color:${TEAM[m.team].c}">${escapeHtml(m.name)} Vadi Arenası maçına katıldı!</span>`, 5000);
       } else if (m.t === 'shot') {
         shotAt[m.id] = performance.now();
         if (m.id !== myId) {
